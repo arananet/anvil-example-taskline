@@ -42,7 +42,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-MODEL = "claude-sonnet-4-5"
+MODEL = "claude-opus-5-5"
 WRITE_STATIONS = {"builder", "test-writer"}
 NO_EDIT_TOOLS = "Edit,Write,NotebookEdit"
 TIMEOUT_SECONDS = 1500
