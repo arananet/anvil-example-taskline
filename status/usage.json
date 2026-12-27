@@ -1,6 +1,6 @@
 {
   "project": "Taskline",
-  "generated_at": "2026-12-27 21:08:42 UTC",
+  "generated_at": "2026-12-27 21:14:04 UTC",
   "token_usage": {
     "input_tokens": null,
     "output_tokens": null,
@@ -9,8 +9,8 @@
     "reasoning_tokens": null,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 13,
-    "calls": 13,
+    "unmeasured_calls": 17,
+    "calls": 17,
     "retries": 0,
     "complete": false,
     "by_station": {
@@ -25,17 +25,17 @@
         "total_tokens": null
       },
       "builder": {
-        "calls": 2,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       },
       "reviewer-spec": {
-        "calls": 2,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       },
       "reviewer-security": {
-        "calls": 2,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       },
@@ -60,14 +60,14 @@
         "total_tokens": null
       },
       "intake": {
-        "calls": 1,
+        "calls": 2,
         "measured_calls": 0,
         "total_tokens": null
       }
     },
     "by_model": {
       "unreported": {
-        "calls": 13,
+        "calls": 17,
         "measured_calls": 0,
         "total_tokens": null
       }
@@ -81,8 +81,8 @@
     "reasoning_tokens": null,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 13,
-    "calls": 13,
+    "unmeasured_calls": 17,
+    "calls": 17,
     "retries": 0,
     "complete": false,
     "by_station": {
@@ -97,17 +97,17 @@
         "total_tokens": null
       },
       "builder": {
-        "calls": 2,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       },
       "reviewer-spec": {
-        "calls": 2,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       },
       "reviewer-security": {
-        "calls": 2,
+        "calls": 3,
         "measured_calls": 0,
         "total_tokens": null
       },
@@ -132,14 +132,14 @@
         "total_tokens": null
       },
       "intake": {
-        "calls": 1,
+        "calls": 2,
         "measured_calls": 0,
         "total_tokens": null
       }
     },
     "by_model": {
       "unreported": {
-        "calls": 13,
+        "calls": 17,
         "measured_calls": 0,
         "total_tokens": null
       }
@@ -310,6 +310,151 @@
         "by_model": {
           "unreported": {
             "calls": 9,
+            "measured_calls": 0,
+            "total_tokens": null
+          }
+        }
+      }
+    },
+    {
+      "work_order_id": "wo-gh-4",
+      "run_id": "022d2285c9384bf290b4116cb5b2db7e",
+      "title": "Migrate taskline off claude-sonnet-4-5 (retired 2026-11-30) to the decision 0012 routing",
+      "pipeline": "hotfix",
+      "kind": "bug",
+      "verdict": "approved",
+      "human_required": true,
+      "deployment_status": null,
+      "loopbacks": 0,
+      "steps": [
+        {
+          "station": "intake",
+          "status": "executed",
+          "duration_ms": 16464.052,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 2016,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "builder",
+          "status": "executed",
+          "duration_ms": 156134.593,
+          "configured_model": "claude-sonnet-4-5",
+          "executed_model": null,
+          "measured_tokens": 5482,
+          "budget": 50000,
+          "budget_action": "sent",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "reviewer-spec",
+          "status": "executed",
+          "duration_ms": 34318.907,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 1802,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "reviewer-security",
+          "status": "executed",
+          "duration_ms": 23098.295,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 2721,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "executor": {
+            "kind": "command"
+          },
+          "usage": null
+        },
+        {
+          "station": "approver",
+          "status": "completed",
+          "duration_ms": 0.048,
+          "configured_model": "claude-opus-5-5",
+          "executed_model": null,
+          "measured_tokens": 0,
+          "budget": 0,
+          "budget_action": "none",
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "triage-human",
+          "status": "not_run",
+          "duration_ms": 0,
+          "configured_model": null,
+          "executed_model": null,
+          "cost": null,
+          "usage": null
+        },
+        {
+          "station": "deployer",
+          "status": "not_run",
+          "duration_ms": 0,
+          "configured_model": null,
+          "executed_model": null,
+          "cost": null,
+          "usage": null
+        }
+      ],
+      "token_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_input_tokens": null,
+        "cache_creation_input_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "measured_calls": 0,
+        "unmeasured_calls": 4,
+        "calls": 4,
+        "retries": 0,
+        "complete": false,
+        "by_station": {
+          "intake": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "builder": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "reviewer-spec": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          },
+          "reviewer-security": {
+            "calls": 1,
+            "measured_calls": 0,
+            "total_tokens": null
+          }
+        },
+        "by_model": {
+          "unreported": {
+            "calls": 4,
             "measured_calls": 0,
             "total_tokens": null
           }

@@ -3,10 +3,9 @@
   "from_station": "builder",
   "to_station": "reviewer-spec",
   "work_order_id": "wo-gh-4",
-  "artifact_path": "runs/wo-gh-4/builder.packet.md",
-  "status": "failed",
-  "created_at": "2026-12-27T21:08:40.506407+00:00",
-  "error": "command executor exited 2: claude_station: claude exited 1 for station builder: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.",
+  "artifact_path": "runs/wo-gh-4/builder.output.md",
+  "status": "executed",
+  "created_at": "2026-12-27T21:13:07.104417+00:00",
   "configured_model": "claude-sonnet-4-5",
   "executor": {
     "kind": "command",

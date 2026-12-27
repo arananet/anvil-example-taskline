@@ -1,0 +1,55 @@
+{
+  "selected_reviewers": [
+    "reviewer-spec",
+    "reviewer-security"
+  ],
+  "routed_out": [],
+  "selected_models": {
+    "reviewer-spec": "review-balanced",
+    "reviewer-security": "review-strong"
+  },
+  "reason": "Medium risk: full panel at policy models",
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "builder": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "builder": [
+        "architecture-fundamentals",
+        "implementation-craft",
+        "security-baseline"
+      ],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": []
+    },
+    "disabled": [],
+    "catalog_count": 18,
+    "signals": {
+      "surfaces": [
+        "api",
+        "content",
+        "deploy"
+      ],
+      "product_types": [],
+      "kinds": [
+        "bug"
+      ]
+    }
+  }
+}

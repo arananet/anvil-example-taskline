@@ -1,15 +1,15 @@
 {
   "schema": "anvil/run-state@1",
-  "run_id": "481fefb8d53844f6b9ae243828b89cb5",
+  "run_id": "022d2285c9384bf290b4116cb5b2db7e",
   "work_order_id": "wo-gh-4",
   "project": "Taskline",
   "pipeline": "hotfix",
   "state": "finished",
   "current_station": null,
-  "verdict": "no_reviews",
+  "verdict": "approved",
   "loopbacks": 0,
-  "started_at": "2026-12-27T21:08:38.245950+00:00",
-  "updated_at": "2026-12-27T21:08:42.111501+00:00",
+  "started_at": "2026-12-27T21:10:14.497221+00:00",
+  "updated_at": "2026-12-27T21:14:04.568695+00:00",
   "stations": [
     "intake",
     "builder",
@@ -22,22 +22,22 @@
   "steps": [
     {
       "station": "intake",
-      "status": "failed",
+      "status": "executed",
       "total_tokens": null
     },
     {
       "station": "builder",
-      "status": "failed",
+      "status": "executed",
       "total_tokens": null
     },
     {
       "station": "reviewer-spec",
-      "status": "failed",
+      "status": "executed",
       "total_tokens": null
     },
     {
       "station": "reviewer-security",
-      "status": "failed",
+      "status": "executed",
       "total_tokens": null
     },
     {
@@ -47,12 +47,12 @@
     },
     {
       "station": "triage-human",
-      "status": "completed",
+      "status": "not_run",
       "total_tokens": 0
     },
     {
       "station": "deployer",
-      "status": "packet_ready",
+      "status": "not_run",
       "total_tokens": 0
     }
   ],
@@ -66,6 +66,6 @@
   "export_errors": [],
   "human_required": true,
   "deployment_status": null,
-  "exit_status": "completed",
+  "exit_status": "owner_ruling_needed",
   "sinks": []
 }

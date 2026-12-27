@@ -209,6 +209,25 @@ No specific product type declared. Using general guidelines only.
 - Group related elements together with whitespace separating distinct sections
 
 
+## Quality Charter
+
+Product type: physical_product
+
+Observable criteria:
+
+- **Materials**: Surfaces read as the materials the product is actually made of
+- **Light**: One coherent light story, with shadows and reflections that agree with it
+- **Contact**: Objects meet skin, surfaces and each other the way physical things do
+- **Scale**: The object's size reads true against its context and human anatomy
+
+
+## Reference Anchors
+
+⚠️ **WARNING**: This run has no reference anchors.
+
+The review will proceed under the charter floor alone.
+
+
 ## Work order
 
 - id: wo-gh-4
@@ -239,12 +258,25 @@ Acceptance: spec scenarios S1 to S3 hold on the run's own evidence: zero matches
 Firing disclosure (operator wiring, not line work): this run fires from branch anvil/run-issue-4 through an operator-wired copy of anvil-execute.yml, identical to the issue 3 workflow except the trigger branch, the work order file, the report paths, the comment target, and the gateway smoke model (claude-opus-5-5, because the retired model cannot smoke). The canonical workflow on main is migrated by the line itself inside this run, per scope item 3; the copy only fires the run. Both gateway routes were smoked by the operator before filing, in the line's own auth form: claude-opus-5-5 and claude-fable-5-2 both answer GATEWAY_OK.
 
 GitHub issue: https://github.com/arananet/anvil-example-taskline/issues/4
+
+## Operator amendment, 2026-12-27 (refire after run 52171746681)
+
+Run 1 ended no_reviews, 0 of 2 reviewers counted, and changed nothing: every station that executes through tools/claude_station.py failed in seconds with "Claude Sonnet 4.5 was retired on November 30, 2026", because the wrapper executes its MODEL constant for every station and that constant is still the retired model. The order asked the line to repair the very runtime the line runs on, so the builder never started. Filing defect, owned by the operator.
+
+Refire wiring (operator, on the run branch only): the wrapper's MODEL constant is set to claude-opus-5-5 so the line can execute at all. That one line is wiring, like the workflow smoke pin. The line still owns the whole migration in scope above, including the wrapper's configured-model mechanism (spec R3), the canonical value of the constant as fallback, the anvil.yaml pins, the workflow text and the README. Acceptance is unchanged: spec S1 to S3 on the run's own evidence.
+
 - risk_hints: 
 - status: new
 
 ## Upstream steps
 
-- intake: failed
+- intake: executed
+
+## Run context
+
+Read the upstream work before you start; it is the input your station builds on.
+
+- Output of intake: runs/wo-gh-4/intake.output.md
 
 ## Output contract
 

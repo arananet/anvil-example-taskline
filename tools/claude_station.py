@@ -7,7 +7,14 @@ packet, learns the station id from the packet's first line ("# Task packet:
 <station-id>", the same marker tools/demo_executor.py reads), and runs
 Claude Code in print mode with the packet content as the prompt:
 
-    claude -p <packet> --model claude-sonnet-4-5 --output-format text
+    claude -p <packet> --model <station model> --output-format text
+
+Model routing (decision 0012): the station model is the one configured for
+the station in anvil.yaml. The ANVIL command executor resolves it (tier
+labels such as "default" become concrete models, routing overrides
+applied) and hands it to this script as ANVIL_CONFIGURED_MODEL. The MODEL
+constant below is only the fallback for a station that arrives without a
+configured model.
 
 Claude Code reaches the Cloudflare AI Gateway through the environment
 (ANTHROPIC_BASE_URL, ANTHROPIC_API_KEY, ANTHROPIC_CUSTOM_HEADERS), which
@@ -38,14 +45,20 @@ this script exit non-zero, so the runner marks the step failed. It never
 writes a partial or placeholder output and calls it success.
 """
 
+import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
+# Fallback only: used when the executor hands over no configured model.
 MODEL = "claude-opus-5-5"
 WRITE_STATIONS = {"builder", "test-writer"}
 NO_EDIT_TOOLS = "Edit,Write,NotebookEdit"
 TIMEOUT_SECONDS = 1500
+# A model id is a plain token; anything else (a leading dash, spaces) could be
+# read by the CLI as another flag, so it is rejected rather than passed on.
+MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]*")
 
 REVIEW_SUFFIX = (
     "\n\n## Output contract\n\n"
@@ -63,6 +76,12 @@ def station_of(packet_text):
     return "unknown"
 
 
+def station_model(environ):
+    """The model to execute: the configured one from the executor, else MODEL."""
+    configured = (environ.get("ANVIL_CONFIGURED_MODEL") or "").strip()
+    return configured or MODEL
+
+
 def main():
     if len(sys.argv) != 3:
         print("usage: claude_station.py <packet> <output>", file=sys.stderr)
@@ -71,6 +90,11 @@ def main():
     output_path = Path(sys.argv[2])
     packet_text = packet_path.read_text(encoding="utf-8")
     station = station_of(packet_text)
+    model = station_model(os.environ)
+    if not MODEL_ID.fullmatch(model):
+        print(f"claude_station: ANVIL_CONFIGURED_MODEL {model!r} for station {station} "
+              "is not a model id (letters, digits, '.', '_', ':', '-')", file=sys.stderr)
+        return 6
 
     prompt = packet_text
     if station.startswith("reviewer"):
@@ -86,7 +110,7 @@ def main():
 
     command = [
         "claude", "-p", prompt,
-        "--model", MODEL,
+        "--model", model,
         "--output-format", "text",
         "--dangerously-skip-permissions",
     ]
@@ -107,7 +131,8 @@ def main():
 
     if proc.returncode != 0:
         detail = (proc.stderr or proc.stdout or "").strip()[:2000]
-        print(f"claude_station: claude exited {proc.returncode} for station {station}: {detail}",
+        print(f"claude_station: claude exited {proc.returncode} for station {station} "
+              f"(model {model}): {detail}",
               file=sys.stderr)
         return 2
 
