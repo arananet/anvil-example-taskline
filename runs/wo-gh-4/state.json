@@ -1,0 +1,71 @@
+{
+  "schema": "anvil/run-state@1",
+  "run_id": "481fefb8d53844f6b9ae243828b89cb5",
+  "work_order_id": "wo-gh-4",
+  "project": "Taskline",
+  "pipeline": "hotfix",
+  "state": "finished",
+  "current_station": null,
+  "verdict": "no_reviews",
+  "loopbacks": 0,
+  "started_at": "2026-12-27T21:08:38.245950+00:00",
+  "updated_at": "2026-12-27T21:08:42.111501+00:00",
+  "stations": [
+    "intake",
+    "builder",
+    "reviewer-spec",
+    "reviewer-security",
+    "approver",
+    "triage-human",
+    "deployer"
+  ],
+  "steps": [
+    {
+      "station": "intake",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "builder",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "reviewer-security",
+      "status": "failed",
+      "total_tokens": null
+    },
+    {
+      "station": "approver",
+      "status": "completed",
+      "total_tokens": 0
+    },
+    {
+      "station": "triage-human",
+      "status": "completed",
+      "total_tokens": 0
+    },
+    {
+      "station": "deployer",
+      "status": "packet_ready",
+      "total_tokens": 0
+    }
+  ],
+  "token_usage": {
+    "calls": 4,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 4
+  },
+  "cost": null,
+  "export_errors": [],
+  "human_required": true,
+  "deployment_status": null,
+  "exit_status": "completed",
+  "sinks": []
+}

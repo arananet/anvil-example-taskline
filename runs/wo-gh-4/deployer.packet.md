@@ -1,0 +1,64 @@
+# Task packet: deployer
+
+## Station prompt
+
+# Deployer
+
+## Role
+Prepare and carry out the release step described by the project.
+
+## Inputs
+- approved change
+
+## Outputs
+- release record
+
+## Rules
+- Work only from the inputs listed above and the work order in the packet.
+- Produce the output as a file in the repo, not as chat text.
+- If the inputs are not enough, say what is missing instead of guessing.
+- Never approve your own work. Approval belongs to a different station.
+- Keep the change small and mapped to a spec scenario where one applies.
+
+
+## Work order
+
+- id: wo-gh-4
+- kind: bug
+- title: Migrate taskline off claude-sonnet-4-5 (retired 2026-11-30) to the decision 0012 routing
+- source: github-issue
+- description: Anthropic retired claude-sonnet-4-5 on 2026-11-30 and this repo still routes everything to it: anvil.yaml pins it for 10 stations, tools/claude_station.py executes it for every station through its MODEL constant, the anvil-execute.yml gateway smoke test calls it, and the README names it. The example line cannot run until this is fixed.
+
+Canonical spec: .openspec/specs/model-routing-migration/spec.md (filed with this order). Migrate to the factory routing in ANVIL decision 0012: claude-opus-5-5 for every station and tier, claude-fable-5-2 for the approver. Sonnet 5.5 is permitted by decision 0012 but unassigned, so it is not the target.
+
+Scope:
+1. Replace the retired model per spec R2 in anvil.yaml (10 pinned stations to claude-opus-5-5, approver to claude-fable-5-2, intake and triage-human resolved and reported).
+2. tools/claude_station.py per spec R3: the wrapper executes each station with its configured model from anvil.yaml, and the MODEL constant becomes claude-opus-5-5 as fallback only. Today the wrapper ignores the configured model entirely, so without this the new pins would be labels, not routing.
+3. .github/workflows/anvil-execute.yml per spec R4: smoke test on claude-opus-5-5, commit message and report text describing the routing as it will be.
+4. README.md per spec R5.
+5. Any other live file the repo-wide search surfaces with the retired model (spec R1). Historical run evidence under runs/ is a record and stays as written.
+
+Write set (traced from the code on main 9ee781b4, not guessed):
+- anvil.yaml
+- tools/claude_station.py
+- .github/workflows/anvil-execute.yml
+- README.md
+
+tests/ and anvil.json are protected and off limits. No project behavior changes beyond model routing (spec R6).
+
+Acceptance: spec scenarios S1 to S3 hold on the run's own evidence: zero matches for the retired model in live files, the run report's executed models match decision 0012 (approver on claude-fable-5-2), and the verdict is approved with the hotfix panel counted (reviewer-spec, reviewer-security).
+
+Firing disclosure (operator wiring, not line work): this run fires from branch anvil/run-issue-4 through an operator-wired copy of anvil-execute.yml, identical to the issue 3 workflow except the trigger branch, the work order file, the report paths, the comment target, and the gateway smoke model (claude-opus-5-5, because the retired model cannot smoke). The canonical workflow on main is migrated by the line itself inside this run, per scope item 3; the copy only fires the run. Both gateway routes were smoked by the operator before filing, in the line's own auth form: claude-opus-5-5 and claude-fable-5-2 both answer GATEWAY_OK.
+
+GitHub issue: https://github.com/arananet/anvil-example-taskline/issues/4
+- risk_hints: 
+- status: new
+
+## Upstream steps
+
+- intake: failed
+- builder: failed
+- reviewer-spec: failed
+- reviewer-security: failed
+- approver: completed
+- triage-human: completed
