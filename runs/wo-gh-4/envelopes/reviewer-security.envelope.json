@@ -1,0 +1,26 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "reviewer-security",
+  "to_station": "approver",
+  "work_order_id": "wo-gh-4",
+  "artifact_path": "runs/wo-gh-4/reviewer-security.output.md",
+  "status": "executed",
+  "created_at": "2026-12-28T03:34:32.529561+00:00",
+  "review": {
+    "station": "reviewer-security",
+    "verdict": "pass",
+    "findings": [
+      "New input traced: ANVIL_CONFIGURED_MODEL. It comes from anvil.yaml through the factory executor (.anvil-factory/anvil/executor.py:124) and ends up in exactly one place, the argument list passed to subprocess.run in tools/claude_station.py. It is passed as a list element with no shell, so shell injection is not possible. Before use, station_model() checks the value against the allow list MODEL_ID = [A-Za-z0-9][A-Za-z0-9._:-]* with fullmatch and exits 6 if it fails. A value with a leading dash cannot be read as an extra CLI flag. The builder's stub test confirms '--evil' is rejected with exit 6. This follows the security-baseline rules to reject rather than repair and to use argument lists.",
+      "Fails closed: if the value is unset or empty, the wrapper falls back to the fixed constant MODEL = 'claude-opus-5-5', not to anything taken from outside. An invalid value stops the station with a non-zero exit, and Claude is never called.",
+      "Secrets: the workflow still supplies CF_AIG_TOKEN only through secrets.* into ANTHROPIC_API_KEY and ANTHROPIC_CUSTOM_HEADERS. The wrapper never reads or prints those variables. Its error messages contain only the station id, the model id and up to 2000 characters of CLI stderr or stdout, the same behavior as before this change. No token, key or secret appears in anvil.yaml, tools/claude_station.py, .github/workflows/anvil-execute.yml or README.md.",
+      "Attack surface: this change adds no new dependency, endpoint, file write, outbound host or permission. The smoke test in .github/workflows/anvil-execute.yml only swaps the hard-coded model to claude-opus-5-5 and still goes through the same gateway. Separation of duties is unchanged: --disallowedTools Edit,Write,NotebookEdit still applies to every station outside WRITE_STATIONS = {builder, test-writer}. --dangerously-skip-permissions is pre-existing behavior on a throwaway runner, documented in the wrapper docstring, and this order does not widen it.",
+      "Limit of this review: the checkout is shallow (only ea4f131 is present, and main is not fetched), so I reviewed the final state of the four write-set files rather than a diff against main 9ee781b4. Nothing in that final state is a security finding. tests/ and anvil.json were not touched, according to the builder and reviewer-spec reports."
+    ]
+  },
+  "configured_model": "claude-opus-5-5",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": null
+}

@@ -1,0 +1,311 @@
+{
+  "work_order_id": "wo-gh-4",
+  "pipeline": "hotfix",
+  "title": "Migrate taskline off claude-sonnet-4-5 (retired 2026-11-30) to the decision 0012 routing",
+  "kind": "bug",
+  "steps": [
+    {
+      "station": "intake",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 2: claude_station: claude exited 1 for station intake: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.",
+      "duration_ms": 1468.225,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/intake.packet.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 1728,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "builder",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 2: claude_station: claude exited 1 for station builder: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.",
+      "duration_ms": 786.481,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/builder.packet.md"
+      ],
+      "configured_model": "claude-sonnet-4-5",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 4997,
+      "budget": 50000,
+      "budget_action": "sent"
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 2: claude_station: claude exited 1 for station reviewer-spec: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.",
+      "duration_ms": 784.662,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/reviewer-spec.packet.md"
+      ],
+      "configured_model": "claude-sonnet-4-5",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 1456,
+      "budget": 0,
+      "budget_action": "none",
+      "expected_artifact": "runs/wo-gh-4/reviewer-spec.review.json",
+      "artifact_state": "missing"
+    },
+    {
+      "station": "reviewer-security",
+      "status": "failed",
+      "detail": "Executor failed: command executor exited 2: claude_station: claude exited 1 for station reviewer-security: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.",
+      "duration_ms": 712.514,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/reviewer-security.packet.md"
+      ],
+      "configured_model": "claude-sonnet-4-5",
+      "executed_model": null,
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2356,
+      "budget": 0,
+      "budget_action": "none",
+      "expected_artifact": "runs/wo-gh-4/reviewer-security.review.json",
+      "artifact_state": "missing"
+    },
+    {
+      "station": "approver",
+      "status": "completed",
+      "detail": "Approver verdict: no_reviews",
+      "duration_ms": 0.033,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/report.json"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "triage-human",
+      "status": "completed",
+      "detail": "Human review: required",
+      "duration_ms": 0.018,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "deployer",
+      "status": "packet_ready",
+      "detail": "Deploy skipped (verdict: no_reviews, human gate blocks); packet written to runs/wo-gh-4/deployer.packet.md",
+      "duration_ms": 0.221,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/deployer.packet.md"
+      ],
+      "configured_model": "claude-sonnet-4-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 1042,
+      "budget": 0,
+      "budget_action": "none"
+    }
+  ],
+  "verdict": "no_reviews",
+  "human_required": true,
+  "max_loopbacks": 2,
+  "loopbacks": 0,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [],
+  "decision": {
+    "approver": {
+      "reviews_counted": [],
+      "reviews_expected": [
+        "reviewer-spec",
+        "reviewer-security"
+      ],
+      "rule": "No reviews were produced in this run, so the verdict is no_reviews; standing project reviews are never counted. (Counted 0 reviews, expected 2.)",
+      "reviews_uncounted": [
+        {
+          "station": "reviewer-spec",
+          "reason": "failed: station failed (command executor exited 2: claude_station: claude exited 1 for station reviewer-spec: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.)"
+        },
+        {
+          "station": "reviewer-security",
+          "reason": "failed: station failed (command executor exited 2: claude_station: claude exited 1 for station reviewer-security: \u26a0 Claude Sonnet 4.5 was retired on November 30, 2026. Consider switching to a newer model.)"
+        }
+      ]
+    },
+    "human_gate": {
+      "required": true,
+      "rule": "Verdict is no_reviews, not approved, so a human is required.",
+      "hints_matched": []
+    }
+  },
+  "warnings": [
+    "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review."
+  ],
+  "astra_measured_tokens_total": 4997,
+  "base_ref": "708f8be989d1f3ffacbd00e628b4d90c0630adf6",
+  "evidence": [],
+  "cost": {
+    "total": 0,
+    "measured_steps": 0,
+    "unmeasured_steps": 0
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "builder": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "builder": [
+        "architecture-fundamentals",
+        "implementation-craft",
+        "security-baseline"
+      ],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "approver": [],
+      "triage-human": [],
+      "deployer": []
+    },
+    "disabled": [],
+    "catalog_count": 18,
+    "signals": {
+      "surfaces": [],
+      "product_types": [],
+      "kinds": [
+        "bug"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "measured_calls": 0,
+    "unmeasured_calls": 4,
+    "calls": 4,
+    "retries": 0,
+    "complete": false,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "builder": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-spec": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      },
+      "reviewer-security": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    },
+    "by_model": {
+      "unreported": {
+        "calls": 4,
+        "measured_calls": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {},
+    "stopped": false
+  },
+  "run_id": "481fefb8d53844f6b9ae243828b89cb5",
+  "checkpoint": {
+    "last_completed_station": "deployer",
+    "elapsed_ms": 3908.818,
+    "usage_so_far": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "measured_calls": 0,
+      "unmeasured_calls": 4,
+      "calls": 4,
+      "retries": 0,
+      "complete": false,
+      "by_station": {
+        "intake": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "builder": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "reviewer-spec": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        },
+        "reviewer-security": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      },
+      "by_model": {
+        "unreported": {
+          "calls": 4,
+          "measured_calls": 0,
+          "total_tokens": null
+        }
+      }
+    }
+  },
+  "exit_status": "completed",
+  "termination_reason": "run completed with verdict no_reviews"
+}
