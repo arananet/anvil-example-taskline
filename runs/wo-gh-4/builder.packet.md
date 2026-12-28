@@ -265,6 +265,11 @@ Run 1 ended no_reviews, 0 of 2 reviewers counted, and changed nothing: every sta
 
 Refire wiring (operator, on the run branch only): the wrapper's MODEL constant is set to claude-opus-5-5 so the line can execute at all. That one line is wiring, like the workflow smoke pin. The line still owns the whole migration in scope above, including the wrapper's configured-model mechanism (spec R3), the canonical value of the constant as fallback, the anvil.yaml pins, the workflow text and the README. Acceptance is unchanged: spec S1 to S3 on the run's own evidence.
 
+## Owner ruling and amendment, 2026-12-27 (refire after run 52171938696)
+
+Run 2 closed with verdict approved, the hotfix panel counted 2 of 2 (reviewer-spec and reviewer-security both pass), and S1 satisfied: zero references to claude-sonnet-4-5 in the live files, anvil.yaml on the decision 0012 pins, the wrapper fallback at claude-opus-5-5. The exit state was owner_ruling_needed on scenario S2 alone: the run report lists executed_model as null for every station, because the factory records that field only from a model self-reported in station output, stations do not self-report, and the approver in this pipeline aggregates deterministically and executes no model. S2 as filed demanded evidence the factory cannot produce inside this order.
+
+Owner ruling (Edu, 2026-12-27): option 1 of reviewer-spec's ruling request. S2 is accepted on configured models plus the wrapper code path: the wrapper as committed resolves each station's model from anvil.yaml with the MODEL constant as fallback only, so the configured routing is the executed routing. The spec's R3 evidence sentence and S2 are amended to say exactly that, and the report's executed_model field is not evidence for this order. Executed-model recording is tracked as a factory follow-up, arananet/anvil-factory issue #67 (staged, not fired). No other requirement changes. Acceptance is otherwise unchanged: S1 and S3 as filed, verdict approved with the panel counted, exit completed.
 - risk_hints: 
 - status: new
 

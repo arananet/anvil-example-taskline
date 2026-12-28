@@ -8,7 +8,7 @@
       "station": "intake",
       "status": "executed",
       "detail": "Executed by command; outcome: accepted",
-      "duration_ms": 16464.052,
+      "duration_ms": 4039.534,
       "cost": null,
       "artifacts": [
         "runs/wo-gh-4/intake.output.md"
@@ -19,7 +19,7 @@
         "kind": "command",
         "detail": "python3"
       },
-      "measured_tokens": 2016,
+      "measured_tokens": 2430,
       "budget": 0,
       "budget_action": "none"
     },
@@ -27,18 +27,18 @@
       "station": "builder",
       "status": "executed",
       "detail": "Executed by command; output written to runs/wo-gh-4/builder.output.md",
-      "duration_ms": 156134.593,
+      "duration_ms": 77517.834,
       "cost": null,
       "artifacts": [
         "runs/wo-gh-4/builder.output.md"
       ],
-      "configured_model": "claude-sonnet-4-5",
+      "configured_model": "claude-opus-5-5",
       "executed_model": null,
       "executor": {
         "kind": "command",
         "detail": "python3"
       },
-      "measured_tokens": 5482,
+      "measured_tokens": 5897,
       "budget": 50000,
       "budget_action": "sent"
     },
@@ -46,7 +46,7 @@
       "station": "reviewer-spec",
       "status": "executed",
       "detail": "Executed by command; output written to runs/wo-gh-4/reviewer-spec.output.md",
-      "duration_ms": 34318.907,
+      "duration_ms": 36405.932,
       "cost": null,
       "artifacts": [
         "runs/wo-gh-4/reviewer-spec.output.md"
@@ -57,7 +57,7 @@
         "kind": "command",
         "detail": "python3"
       },
-      "measured_tokens": 1802,
+      "measured_tokens": 2217,
       "budget": 0,
       "budget_action": "none"
     },
@@ -65,7 +65,7 @@
       "station": "reviewer-security",
       "status": "executed",
       "detail": "Executed by command; output written to runs/wo-gh-4/reviewer-security.output.md",
-      "duration_ms": 23098.295,
+      "duration_ms": 26714.793,
       "cost": null,
       "artifacts": [
         "runs/wo-gh-4/reviewer-security.output.md"
@@ -76,7 +76,7 @@
         "kind": "command",
         "detail": "python3"
       },
-      "measured_tokens": 2721,
+      "measured_tokens": 3136,
       "budget": 0,
       "budget_action": "none"
     },
@@ -84,10 +84,40 @@
       "station": "approver",
       "status": "completed",
       "detail": "Approver verdict: approved",
-      "duration_ms": 0.048,
+      "duration_ms": 0.042,
       "cost": null,
       "artifacts": [
         "runs/wo-gh-4/report.json"
+      ],
+      "configured_model": "claude-fable-5-2",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "triage-human",
+      "status": "completed",
+      "detail": "Human review: not_required",
+      "duration_ms": 0.018,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "deployer",
+      "status": "executed",
+      "detail": "Deploy command executed",
+      "duration_ms": 60.852,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-4/deployer.output.md"
       ],
       "configured_model": "claude-opus-5-5",
       "executed_model": null,
@@ -97,34 +127,67 @@
       "budget_action": "none"
     },
     {
-      "station": "triage-human",
-      "status": "not_run",
-      "detail": "The run ended before this station ran.",
-      "duration_ms": 0,
+      "station": "checks-gate",
+      "status": "not_configured",
+      "detail": "No checks configured",
+      "duration_ms": 0.041,
       "cost": null,
-      "artifacts": [],
+      "artifacts": [
+        "runs/wo-gh-4/checks-gate.pre-deploy.output.md"
+      ],
       "configured_model": null,
       "executed_model": null,
-      "executor": null
+      "executor": null,
+      "phase": "pre-deploy",
+      "commands": [],
+      "exit_codes": [],
+      "protected_paths": [
+        "tests/",
+        "anvil.json"
+      ],
+      "protected_path_verdict": "pass",
+      "protected_path_findings": [],
+      "observed_additions": [],
+      "basis": "builder_delta (attempt 1)",
+      "gate_verdict": "not_configured"
     },
     {
-      "station": "deployer",
-      "status": "not_run",
-      "detail": "The run ended before this station ran.",
-      "duration_ms": 0,
+      "station": "verifier",
+      "status": "executed",
+      "detail": "Verification passed for all commands",
+      "duration_ms": 40.445,
       "cost": null,
-      "artifacts": [],
       "configured_model": null,
       "executed_model": null,
-      "executor": null
+      "executor": null,
+      "artifacts": []
+    },
+    {
+      "station": "health-check",
+      "status": "completed",
+      "detail": "Health verification: unknown",
+      "duration_ms": 0.022,
+      "cost": null,
+      "configured_model": null,
+      "executed_model": null,
+      "executor": null,
+      "artifacts": [],
+      "outcome": "unknown"
     }
   ],
   "verdict": "approved",
-  "human_required": true,
+  "human_required": false,
   "max_loopbacks": 2,
   "loopbacks": 0,
-  "deployment_status": null,
-  "verify_results": [],
+  "deployment_status": "deployed_verified",
+  "verify_results": [
+    {
+      "command": "sh -c 'cd deploy/$ANVIL_WORK_ORDER_ID && python3 -m unittest discover -s tests'",
+      "status": "pass",
+      "exit_code": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n"
+    }
+  ],
   "risk_hints": [],
   "decision": {
     "approver": {
@@ -146,21 +209,22 @@
       "reviews_uncounted": []
     },
     "human_gate": {
-      "required": true,
-      "rule": "Owner ruling needed: reviewer-spec put a question only the owner can settle, so the run stopped without a loopback and the human gate stays closed until the owner answers.",
+      "required": false,
+      "rule": "Verdict approved and no risk hints matched (scanned: auth, payments, data-deletion, production-deploy, secrets, publishing), so no human is required.",
       "hints_matched": []
     }
   },
   "warnings": [
-    "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review."
+    "Missing design system: This pipeline includes interface-producing stations, but the project has no design/DESIGN.md. Define the design system to enable design review.",
+    "Health could not be verified - no health target declared"
   ],
-  "astra_measured_tokens_total": 5482,
-  "base_ref": "55b4697d19244eeb9a714c2ab67fefc1265df4f4",
+  "astra_measured_tokens_total": 5897,
+  "base_ref": "ea4f1311b87beec4984a85e774d0adb3d2d18237",
   "evidence": [],
   "cost": {
     "total": 0,
     "measured_steps": 0,
-    "unmeasured_steps": 4
+    "unmeasured_steps": 6
   },
   "practices": {
     "resolved": {
@@ -213,8 +277,8 @@
     "reasoning_tokens": null,
     "total_tokens": null,
     "measured_calls": 0,
-    "unmeasured_calls": 4,
-    "calls": 4,
+    "unmeasured_calls": 5,
+    "calls": 5,
     "retries": 0,
     "complete": false,
     "by_station": {
@@ -237,11 +301,16 @@
         "calls": 1,
         "measured_calls": 0,
         "total_tokens": null
+      },
+      "deployer": {
+        "calls": 1,
+        "measured_calls": 0,
+        "total_tokens": null
       }
     },
     "by_model": {
       "unreported": {
-        "calls": 4,
+        "calls": 5,
         "measured_calls": 0,
         "total_tokens": null
       }
@@ -251,10 +320,16 @@
     "limits": {},
     "stopped": false
   },
-  "run_id": "022d2285c9384bf290b4116cb5b2db7e",
+  "run_id": "af0fd76006f04cb98ac150f245e04b6f",
+  "health": {
+    "outcome": "unknown",
+    "reason": "No target declared",
+    "warning": "Health could not be verified - no health target declared",
+    "deployment_status_text": "deployed with health unknown"
+  },
   "checkpoint": {
-    "last_completed_station": "approver",
-    "elapsed_ms": 230114.971,
+    "last_completed_station": "deployer",
+    "elapsed_ms": 144793.067,
     "usage_so_far": {
       "input_tokens": null,
       "output_tokens": null,
@@ -263,8 +338,8 @@
       "reasoning_tokens": null,
       "total_tokens": null,
       "measured_calls": 0,
-      "unmeasured_calls": 4,
-      "calls": 4,
+      "unmeasured_calls": 5,
+      "calls": 5,
       "retries": 0,
       "complete": false,
       "by_station": {
@@ -287,24 +362,22 @@
           "calls": 1,
           "measured_calls": 0,
           "total_tokens": null
+        },
+        "deployer": {
+          "calls": 1,
+          "measured_calls": 0,
+          "total_tokens": null
         }
       },
       "by_model": {
         "unreported": {
-          "calls": 4,
+          "calls": 5,
           "measured_calls": 0,
           "total_tokens": null
         }
       }
     }
   },
-  "exit_status": "owner_ruling_needed",
-  "termination_reason": "approver verdict approved; owner ruling needed, no loopback made: reviewer-spec asks: Acceptance S2 asks the run report to list executed models (intake, builder, reviewer-spec, reviewer-security on claude-opus-5-5, approver on claude-fable-5-2). It cannot hold inside this order's guardrails: (a) the factory records executed_model for a command runtime only from a self-reported model in the station output, and adding that report would break the review output contract (R6), while .anvil-factory is outside the write set; (b) the approver is a deterministic station and runs no model. Options: (1) accept S2 on configured_model plus the wrapper's code path (configured model passed straight to --model, the R3 evidence) and track executed-model recording as a factory follow-up; (2) authorize a factory change (for example, record the model passed by the executor, or a model field in the usage artifact) in a separate order; (3) amend S2 to drop 'approver executed on claude-fable-5-2' while the approver stays deterministic.",
-  "owner_rulings": [
-    {
-      "station": "reviewer-spec",
-      "question": "Acceptance S2 asks the run report to list executed models (intake, builder, reviewer-spec, reviewer-security on claude-opus-5-5, approver on claude-fable-5-2). It cannot hold inside this order's guardrails: (a) the factory records executed_model for a command runtime only from a self-reported model in the station output, and adding that report would break the review output contract (R6), while .anvil-factory is outside the write set; (b) the approver is a deterministic station and runs no model. Options: (1) accept S2 on configured_model plus the wrapper's code path (configured model passed straight to --model, the R3 evidence) and track executed-model recording as a factory follow-up; (2) authorize a factory change (for example, record the model passed by the executor, or a model field in the usage artifact) in a separate order; (3) amend S2 to drop 'approver executed on claude-fable-5-2' while the approver stays deterministic."
-    }
-  ],
-  "next_human_action": "Answer the owner ruling questions listed in this report, then refile or amend the work order and run the line again."
+  "exit_status": "completed",
+  "termination_reason": "run completed with verdict approved"
 }

@@ -11,7 +11,7 @@ Outcome: accepted
 
 Risk: medium
 
-Surfaces: deploy, api, content
+Surfaces: api, deploy, content
 
 ## Routing
 
@@ -34,6 +34,9 @@ All counted reviews passed.
 - reviewer-spec: executed
 - reviewer-security: executed
 - approver: completed
-- triage-human: not_run
-- deployer: not_run
+- triage-human: completed
+- deployer: executed
+- checks-gate: not_configured
+- verifier: executed
+- health-check: completed
 
